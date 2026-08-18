@@ -1,0 +1,7 @@
+# GNUstep build artifacts
+obj/
+*.app/
+
+# macOS Finder and upstream zip cruft
+.DS_Store
+__MACOSX/
