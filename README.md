@@ -89,7 +89,7 @@ app bundle into the GNUstep applications directory, run `make install`.
 
 - The GUI is the upstream nib files, not code; strings are localized via
   `.strings` files.
-- Work happens on the `upstream-app` branch.
+- Work happens on the `main` branch.
 
 ## License
 

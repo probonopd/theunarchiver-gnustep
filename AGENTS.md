@@ -29,7 +29,7 @@ The app GNUmakefile declares the two library wrappers (`vendor/UniversalDetector
 - Keep the ObjC/Link flags for native exceptions (`-fobjc-exceptions -D_NATIVE_OBJC_EXCEPTIONS`, `-fexceptions`).
 - `ADDITIONAL_OBJCFLAGS += -include Compat/GSCompatibility.h` force-injects the Mac-only API compatibility categories into every app source so the upstream files stay byte-identical.
 
-The repo is git-tracked on branch `upstream-app`; `.gitignore` excludes `obj/`, `*.app/`, compiled object/library artifacts, `.DS_Store`, and `__MACOSX/`.
+The repo is git-tracked on branch `main` (the previous code-built reimplementation is kept on `without-nib`); `.gitignore` excludes `obj/`, `*.app/`, compiled object/library artifacts, `.DS_Store`, and `__MACOSX/`.
 
 ## Run
 
