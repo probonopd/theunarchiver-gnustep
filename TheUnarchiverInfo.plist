@@ -1,8 +1,10 @@
 {
-    ApplicationDescription = "A GNUstep reimplementation of The Unarchiver";
+    ApplicationDescription = "The Unarchiver";
     ApplicationIcon = "unarchiver.png";
+    NSMainNibFile = "MainMenu";
+    NSPrincipalClass = NSApplication;
     ApplicationName = "The Unarchiver";
-    ApplicationRelease = "0.1.0";
+    ApplicationRelease = "1.8.5";
     Authors = (
 	"Simon Peter",
 	"",
@@ -13,12 +15,11 @@
     );
     Copyright = "Copyright (C) 2026 Simon Peter";
     CopyrightDescription = "Released under the BSD-2-Clause license. The vendored XADMaster and UniversalDetector libraries are released under the GNU Lesser General Public License.";
-    NSBuildVersion = "0.1.0";
     NSTypes = (
 	{
 	    CFBundleTypeName = "Zip Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "zip.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		zip,
 		z01
@@ -27,7 +28,7 @@
 	{
 	    CFBundleTypeName = "RAR Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "rar.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		rar,
 		r00,
@@ -235,7 +236,7 @@
 	{
 	    CFBundleTypeName = "7-Zip Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "7z.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		7z
 	    );
@@ -243,7 +244,7 @@
 	{
 	    CFBundleTypeName = "LhA Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "lha.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		lha,
 		lzh
@@ -252,7 +253,7 @@
 	{
 	    CFBundleTypeName = "Zipx Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "zip.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		zipx
 	    );
@@ -260,7 +261,7 @@
 	{
 	    CFBundleTypeName = "StuffIt Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "sit.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		sit,
 		sitx,
@@ -270,7 +271,7 @@
 	{
 	    CFBundleTypeName = "BinHex File";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "hqx.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		hqx
 	    );
@@ -278,7 +279,7 @@
 	{
 	    CFBundleTypeName = "MacBinary File";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "bin.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		bin,
 		macbin
@@ -287,7 +288,7 @@
 	{
 	    CFBundleTypeName = "AppleSingle File";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		as
 	    );
@@ -295,7 +296,7 @@
 	{
 	    CFBundleTypeName = "Gzip File";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "gz.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		gz,
 		gzip
@@ -304,7 +305,7 @@
 	{
 	    CFBundleTypeName = "Gzip Tar Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "gz.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		tgz,
 		"tar-gz"
@@ -313,7 +314,7 @@
 	{
 	    CFBundleTypeName = "Bzip2 File";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "bz2.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		bz2,
 		bzip2,
@@ -323,7 +324,7 @@
 	{
 	    CFBundleTypeName = "Bzip2 Tar Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "bz2.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		tbz2,
 		tbz
@@ -332,7 +333,7 @@
 	{
 	    CFBundleTypeName = "XZ File";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		xz
 	    );
@@ -340,7 +341,7 @@
 	{
 	    CFBundleTypeName = "XZ Tar Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "tar.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		txz
 	    );
@@ -348,7 +349,7 @@
 	{
 	    CFBundleTypeName = "Tar Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "tar.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		tar
 	    );
@@ -356,7 +357,7 @@
 	{
 	    CFBundleTypeName = "ISO Disk Image";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		iso
 	    );
@@ -364,7 +365,7 @@
 	{
 	    CFBundleTypeName = "CDI Disk Image";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		cdi
 	    );
@@ -372,7 +373,7 @@
 	{
 	    CFBundleTypeName = "NRG Disk Image";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		nrg
 	    );
@@ -380,7 +381,7 @@
 	{
 	    CFBundleTypeName = "MDF Disk Image";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		mdf
 	    );
@@ -388,7 +389,7 @@
 	{
 	    CFBundleTypeName = "GNU Tar Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "tar.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		gtar
 	    );
@@ -396,7 +397,7 @@
 	{
 	    CFBundleTypeName = "Unix Compress File";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "z.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		z
 	    );
@@ -404,7 +405,7 @@
 	{
 	    CFBundleTypeName = "Unix Compress Tar Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "z.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		taz,
 		"tar-z"
@@ -413,7 +414,7 @@
 	{
 	    CFBundleTypeName = "LZMA File";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		lzma
 	    );
@@ -421,7 +422,7 @@
 	{
 	    CFBundleTypeName = "XAR Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		xar
 	    );
@@ -429,7 +430,7 @@
 	{
 	    CFBundleTypeName = "XIP Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		xip
 	    );
@@ -437,7 +438,7 @@
 	{
 	    CFBundleTypeName = "ACE Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "ace.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		ace
 	    );
@@ -445,7 +446,7 @@
 	{
 	    CFBundleTypeName = "ARJ Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		arj
 	    );
@@ -453,7 +454,7 @@
 	{
 	    CFBundleTypeName = "ARC Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		arc,
 		pak,
@@ -463,7 +464,7 @@
 	{
 	    CFBundleTypeName = "ZOO Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		zoo
 	    );
@@ -471,7 +472,7 @@
 	{
 	    CFBundleTypeName = "LBR Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		lbr,
 		lqr,
@@ -481,7 +482,7 @@
 	{
 	    CFBundleTypeName = "PMA Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		pma
 	    );
@@ -489,7 +490,7 @@
 	{
 	    CFBundleTypeName = "CAB Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "cab.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		cab
 	    );
@@ -497,7 +498,7 @@
 	{
 	    CFBundleTypeName = "Linux RPM Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "rpm.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		rpm
 	    );
@@ -505,7 +506,7 @@
 	{
 	    CFBundleTypeName = "Deb Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		deb
 	    );
@@ -513,7 +514,7 @@
 	{
 	    CFBundleTypeName = "ALZip Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		alz
 	    );
@@ -521,7 +522,7 @@
 	{
 	    CFBundleTypeName = "DiskDoubler Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		dd
 	    );
@@ -529,7 +530,7 @@
 	{
 	    CFBundleTypeName = "Compact Pro Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		cpt
 	    );
@@ -537,7 +538,7 @@
 	{
 	    CFBundleTypeName = "PackIt Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		pit
 	    );
@@ -545,7 +546,7 @@
 	{
 	    CFBundleTypeName = "Now Compress Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		now
 	    );
@@ -553,7 +554,7 @@
 	{
 	    CFBundleTypeName = "Self-Extracting Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		sea
 	    );
@@ -561,7 +562,7 @@
 	{
 	    CFBundleTypeName = "Windows Self-Extracting Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "exe.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		exe
 	    );
@@ -569,7 +570,7 @@
 	{
 	    CFBundleTypeName = "Microsoft MSI Installer";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		msi
 	    );
@@ -577,7 +578,7 @@
 	{
 	    CFBundleTypeName = "CPIO Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		cpio
 	    );
@@ -585,7 +586,7 @@
 	{
 	    CFBundleTypeName = "Gzip CPIO Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		cpgz
 	    );
@@ -593,7 +594,7 @@
 	{
 	    CFBundleTypeName = "Pax Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		pax
 	    );
@@ -601,7 +602,7 @@
 	{
 	    CFBundleTypeName = "WARC Web Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		warc
 	    );
@@ -609,7 +610,7 @@
 	{
 	    CFBundleTypeName = "HA Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		ha
 	    );
@@ -617,7 +618,7 @@
 	{
 	    CFBundleTypeName = "Amiga Disk File";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "adf.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		adf
 	    );
@@ -625,7 +626,7 @@
 	{
 	    CFBundleTypeName = "Compressed Amiga Disk File";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "adz.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		adz
 	    );
@@ -633,7 +634,7 @@
 	{
 	    CFBundleTypeName = "Amiga DMS Disk Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "dms.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		dms
 	    );
@@ -641,7 +642,7 @@
 	{
 	    CFBundleTypeName = "Amiga LhF Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "amiga.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		f
 	    );
@@ -649,7 +650,7 @@
 	{
 	    CFBundleTypeName = "Amiga LZX Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "amiga.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		lzx
 	    );
@@ -657,7 +658,7 @@
 	{
 	    CFBundleTypeName = "Amiga DCS Disk Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "amiga.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		dcs
 	    );
@@ -665,7 +666,7 @@
 	{
 	    CFBundleTypeName = "Amiga PackDev Disk Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "amiga.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		pkd
 	    );
@@ -673,7 +674,7 @@
 	{
 	    CFBundleTypeName = "Amiga xMash Disk Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "amiga.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		xms
 	    );
@@ -681,7 +682,7 @@
 	{
 	    CFBundleTypeName = "Amiga Zoom Disk Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "amiga.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		zom
 	    );
@@ -689,7 +690,7 @@
 	{
 	    CFBundleTypeName = "Amiga PowerPacker File";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "amiga.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		pp
 	    );
@@ -697,7 +698,7 @@
 	{
 	    CFBundleTypeName = "NSA Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		nsa
 	    );
@@ -705,7 +706,7 @@
 	{
 	    CFBundleTypeName = "SAR Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		sar
 	    );
@@ -713,7 +714,7 @@
 	{
 	    CFBundleTypeName = "Split File";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		001,
 		002,
@@ -769,7 +770,7 @@
 	{
 	    CFBundleTypeName = "Java Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "jar.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		jar
 	    );
@@ -777,7 +778,7 @@
 	{
 	    CFBundleTypeName = "Comic Book Zip Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "zip.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		cbz
 	    );
@@ -785,7 +786,7 @@
 	{
 	    CFBundleTypeName = "Comic Book Rar Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "rar.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		cbr
 	    );
@@ -793,7 +794,7 @@
 	{
 	    CFBundleTypeName = "Nintendo DS ROM file";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		nds
 	    );
@@ -801,7 +802,7 @@
 	{
 	    CFBundleTypeName = "Installer package";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		pkg
 	    );
@@ -809,7 +810,7 @@
 	{
 	    CFBundleTypeName = "Ar Archive";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		a
 	    );
@@ -817,7 +818,7 @@
 	{
 	    CFBundleTypeName = "SWF File";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		swf
 	    );
@@ -825,7 +826,7 @@
 	{
 	    CFBundleTypeName = "Portable Document Format (PDF)";
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		pdf
 	    );
@@ -833,7 +834,7 @@
 	{
 	    CFBundleTypeName = Archive;
 	    CFBundleTypeRole = Viewer;
-	    NSIcon = "archive.png";
+	    NSIcon = "unarchiver.png";
 	    NSUnixExtensions = (
 		"*"
 	    );
