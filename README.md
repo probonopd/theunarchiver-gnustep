@@ -1,7 +1,8 @@
 # The Unarchiver (GNUstep)
 
-A GNUstep (Objective-C, AppKit) port of the upstream The Unarchiver app
-(mapache-soft/Unarchiver). The GUI comes from the upstream nib files and the
+A GNUstep (Objective-C, AppKit) port of [The Unarchiver](https://github.com/mapache-soft/Unarchiver)
+targeting the [Gershwin Desktop](https://github.com/gershwin-desktop/gershwin-desktop/).
+The GUI comes from the upstream nib files and the
 localized `.lproj` resources; archive parsing is handled by the XADMaster
 library. The upstream repository is kept as a pristine git submodule; our
 portability changes are applied to it as patch files, and the few things that
