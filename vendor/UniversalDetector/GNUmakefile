@@ -2,11 +2,8 @@ include $(GNUSTEP_MAKEFILES)/common.make
 
 # Sources come from the pristine upstream submodule; the portability patches
 # (patches/apply.sh) are applied to the submodule working tree before building.
+# The top-level GNUmakefile's submodule-preflight step initializes it.
 UDSRC = UDSRC
-
-ifeq ($(wildcard $(UDSRC)/UniversalDetector.m),)
-$(error The upstream submodule is not checked out. Run 'git submodule update --init --recursive' and then './patches/apply.sh' first.)
-endif
 
 LIBRARY_NAME = UniversalDetector
 UniversalDetector_OBJC_FILES = $(UDSRC)/UniversalDetector.m

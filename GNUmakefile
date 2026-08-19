@@ -1,13 +1,24 @@
 include $(GNUSTEP_MAKEFILES)/common.make
 
-# Fail early with a clear message instead of cryptic "no such file" errors if
-# the upstream submodule has not been initialized (e.g. after a ZIP download
-# or a clone without --recurse-submodules).
-ifeq ($(wildcard Unarchiver/main.m),)
-$(error The upstream submodule is not checked out. Run 'git submodule update --init --recursive' and then './patches/apply.sh' first.)
-endif
-
 GNUSTEP_INSTALLATION_DOMAIN = SYSTEM
+
+# Preflight: the upstream sources live in a git submodule. Initialize it and
+# replay our portability patches before anything else, so a plain `make` works
+# on a fresh clone (or a clone without --recurse-submodules) without a manual
+# setup step. Skipped when the submodule is already checked out and patched (a
+# pristine upstream clone still shows the __APPLE__ guards this project
+# removes). This is wired into the 'all' target as a second double-colon rule
+# rather than via the before-all:: hook, which gnustep-make mishandles when it
+# is given a recipe.
+all:: submodule-preflight
+
+.PHONY: submodule-preflight
+submodule-preflight:
+	@if [ -x patches/apply.sh ] && \
+	   { [ ! -e upstream/XADMaster/Makefile.common ] || grep -q '__APPLE__' upstream/XADMaster/XADPath.m 2>/dev/null; }; then \
+		echo "=== Initializing submodules and applying portability patches ==="; \
+		./patches/apply.sh; \
+	fi
 
 ADDITIONAL_OBJCFLAGS = -fobjc-exceptions -D_NATIVE_OBJC_EXCEPTIONS
 # Force-inject the Mac-only API compatibility categories (NSApplication

@@ -38,16 +38,21 @@ Source the GNUstep environment first:
 source /System/Library/Makefiles/GNUstep.sh
 ```
 
-After a fresh clone, initialize the submodule and apply the portability
-patches:
+The GNUmakefile's `submodule-preflight` step initializes the upstream submodule
+and replays the portability patches automatically (skipped when already done), so a
+plain `make` works on a fresh clone:
+
+```
+make
+```
+
+For a GitHub "Download ZIP" (which does not contain the submodule), run the
+setup commands once before the first `make`:
 
 ```
 git submodule update --init --recursive
 ./patches/apply.sh
 ```
-
-(A GitHub "Download ZIP" will not contain the submodule - clone the
-repository instead, or run the two commands above after unpacking.)
 
 The build does not work on a pristine submodule (e.g. XADPath's `-encoding`
 methods only compile once the `__APPLE__` guards are removed by the patches).

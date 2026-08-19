@@ -2,13 +2,12 @@ include $(GNUSTEP_MAKEFILES)/common.make
 
 # Sources come from the pristine upstream submodule; the portability patches
 # (patches/apply.sh) are applied to the submodule working tree before building.
+# The top-level GNUmakefile's submodule-preflight step initializes the
+# submodule, so this include only fails (silently, via -include) when running
+# e.g. `make clean` before the preflight has ever run.
 XADSRC = XADSRC
 
-ifeq ($(wildcard $(XADSRC)/Makefile.common),)
-$(error The upstream submodule is not checked out. Run 'git submodule update --init --recursive' and then './patches/apply.sh' first.)
-endif
-
-include $(XADSRC)/Makefile.common
+-include $(XADSRC)/Makefile.common
 
 ADDITIONAL_OBJCFLAGS = -fobjc-exceptions -D_NATIVE_OBJC_EXCEPTIONS
 ADDITIONAL_LDFLAGS = -fexceptions

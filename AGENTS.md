@@ -15,6 +15,11 @@ The upstream repository is a git submodule at `upstream/` (pinned commit), kept 
 
 ## Setup (after a fresh clone)
 
+The GNUmakefile's `submodule-preflight` step runs `patches/apply.sh` automatically
+on the first build (it initializes the submodule and is skipped when the
+submodule is already checked out and patched), so a plain `make` is enough.
+To prepare the submodule without building:
+
 ```
 git submodule update --init --recursive
 ./patches/apply.sh
