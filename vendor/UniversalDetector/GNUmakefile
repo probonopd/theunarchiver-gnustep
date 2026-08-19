@@ -4,6 +4,10 @@ include $(GNUSTEP_MAKEFILES)/common.make
 # (patches/apply.sh) are applied to the submodule working tree before building.
 UDSRC = UDSRC
 
+ifeq ($(wildcard $(UDSRC)/UniversalDetector.m),)
+$(error The upstream submodule is not checked out. Run 'git submodule update --init --recursive' and then './patches/apply.sh' first.)
+endif
+
 LIBRARY_NAME = UniversalDetector
 UniversalDetector_OBJC_FILES = $(UDSRC)/UniversalDetector.m
 UniversalDetector_C_FILES = $(UDSRC)/universalchardet/kludge.c

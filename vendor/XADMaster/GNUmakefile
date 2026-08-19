@@ -4,6 +4,10 @@ include $(GNUSTEP_MAKEFILES)/common.make
 # (patches/apply.sh) are applied to the submodule working tree before building.
 XADSRC = XADSRC
 
+ifeq ($(wildcard $(XADSRC)/Makefile.common),)
+$(error The upstream submodule is not checked out. Run 'git submodule update --init --recursive' and then './patches/apply.sh' first.)
+endif
+
 include $(XADSRC)/Makefile.common
 
 ADDITIONAL_OBJCFLAGS = -fobjc-exceptions -D_NATIVE_OBJC_EXCEPTIONS

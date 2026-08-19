@@ -1,5 +1,12 @@
 include $(GNUSTEP_MAKEFILES)/common.make
 
+# Fail early with a clear message instead of cryptic "no such file" errors if
+# the upstream submodule has not been initialized (e.g. after a ZIP download
+# or a clone without --recurse-submodules).
+ifeq ($(wildcard Unarchiver/main.m),)
+$(error The upstream submodule is not checked out. Run 'git submodule update --init --recursive' and then './patches/apply.sh' first.)
+endif
+
 GNUSTEP_INSTALLATION_DOMAIN = SYSTEM
 
 ADDITIONAL_OBJCFLAGS = -fobjc-exceptions -D_NATIVE_OBJC_EXCEPTIONS

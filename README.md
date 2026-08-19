@@ -45,6 +45,9 @@ git submodule update --init --recursive
 ./patches/apply.sh
 ```
 
+(A GitHub "Download ZIP" will not contain the submodule - clone the
+repository instead, or run the two commands above after unpacking.)
+
 The build does not work on a pristine submodule (e.g. XADPath's `-encoding`
 methods only compile once the `__APPLE__` guards are removed by the patches).
 
