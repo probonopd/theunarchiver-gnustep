@@ -1,0 +1,10 @@
+--- a/The Unarchiver/TUTaskQueue.h
++++ b/The Unarchiver/TUTaskQueue.h
+@@ -4,6 +4,7 @@
+ {
+ 	NSMutableArray *tasks;
+ 	BOOL running,stalled;
++	BOOL startscheduled;
+ 
+ 	id finishtarget;
+ 	SEL finishselector;

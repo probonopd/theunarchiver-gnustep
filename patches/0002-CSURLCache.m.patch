@@ -1,0 +1,57 @@
+--- a/The Unarchiver/CSURLCache.m
++++ b/The Unarchiver/CSURLCache.m
+@@ -20,7 +20,7 @@
+ {
+ 	if((self=[super init]))
+ 	{
+-		providers=(NSMutableArray *)CFArrayCreateMutable(NULL,0,&(const CFArrayCallBacks){0,NULL,NULL,NULL,NULL});
++		providers=[NSMutableArray new];
+ 		cachedurls=[NSMutableDictionary new];
+ 		cachedbookmarks=[NSMutableDictionary new];
+ 
+@@ -61,12 +61,13 @@
+ 	NSString *path=url.path;
+ 	if([cachedbookmarks objectForKey:path]) return;
+ 
+-	NSData *bookmark=[url bookmarkDataWithOptions:NSURLBookmarkCreationWithSecurityScope
+-	includingResourceValuesForKeys:nil relativeToURL:nil error:NULL];
++	// On GNUstep there are no security-scoped bookmarks; store the path
++	// itself so the cached-location feature still works.
++	NSData *bookmark=[path dataUsingEncoding:NSUTF8StringEncoding];
+ 
+ 	if(!bookmark)
+ 	{
+-		NSLog(@"Failed to create security-scoped bookmark of URL \"%@\"!",url);
++		NSLog(@"Failed to create bookmark of URL \"%@\"!",url);
+ 		return;
+ 	}
+ 
+@@ -81,10 +82,7 @@
+ 
+ 	[cachedbookmarks setObject:bookmark forKey:path];
+ 
+-	BOOL isstale;
+-	[cachedurls setObject:url forKey:[NSURL URLByResolvingBookmarkData:bookmark
+-	options:NSURLBookmarkResolutionWithSecurityScope relativeToURL:nil
+-	bookmarkDataIsStale:&isstale error:NULL]];
++	[cachedurls setObject:url forKey:path];
+ 
+ 	[NSUserDefaults.standardUserDefaults setObject:cachedbookmarks forKey:@"cachedBookmarks"];
+ 	[NSUserDefaults.standardUserDefaults synchronize];
+@@ -125,13 +123,11 @@
+ 	if(cachedurl) return cachedurl;
+ 
+ 	NSData *bookmark=[cachedbookmarks objectForKey:path];
++	if(!bookmark) return nil;
+ 
+-	BOOL isstale;
+-	NSURL *url=[NSURL URLByResolvingBookmarkData:bookmark
+-	options:NSURLBookmarkResolutionWithSecurityScope relativeToURL:nil
+-	bookmarkDataIsStale:&isstale error:NULL];
++	NSURL *url=[NSURL fileURLWithPath:path];
+ 
+-	if(url && !isstale)
++	if(url)
+ 	{
+ 		[cachedurls setObject:url forKey:path];
+ 		return url;

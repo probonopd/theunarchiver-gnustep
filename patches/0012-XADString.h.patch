@@ -1,0 +1,25 @@
+--- a/XADMaster/XADString.h
++++ b/XADMaster/XADString.h
+@@ -62,11 +62,9 @@
+ 
+ -(XADStringSource *)source;
+ 
+-#ifdef __APPLE__
+ -(BOOL)canDecodeWithEncoding:(NSStringEncoding)encoding;
+ -(NSString *)stringWithEncoding:(NSStringEncoding)encoding;
+ -(NSStringEncoding)encoding;
+-#endif
+ 
+ @end
+ 
+@@ -129,10 +127,8 @@
+ +(NSData *)dataForString:(NSString *)string encodingName:(NSString *)encoding;
+ +(NSArray *)availableEncodingNames;
+ 
+-#ifdef __APPLE__
+ +(NSString *)encodingNameForEncoding:(NSStringEncoding)encoding;
+ +(NSStringEncoding)encodingForEncodingName:(NSString *)encoding;
+-#endif
+ 
+ @end
+ 

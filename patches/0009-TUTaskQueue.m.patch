@@ -1,0 +1,53 @@
+--- a/The Unarchiver/TUTaskQueue.m
++++ b/The Unarchiver/TUTaskQueue.m
+@@ -9,6 +9,7 @@
+ 		tasks=[NSMutableArray new];
+ 		running=NO;
+ 		stalled=NO;
++		startscheduled=NO;
+ 		finishtarget=nil;
+ 		finishselector=NULL;
+ 	}
+@@ -54,8 +55,11 @@
+ {
+ 	if(!running) return;
+ 
+-	[tasks removeObjectAtIndex:0];
+-	[tasks removeObjectAtIndex:0];
++	if([tasks count]>=2)
++	{
++		[tasks removeObjectAtIndex:0];
++		[tasks removeObjectAtIndex:0];
++	}
+ 	running=NO;
+ 
+ 	[self restart];
+@@ -88,11 +92,27 @@
+ 	running=YES;
+ 	stalled=NO;
+ 
+-	[self performSelector:@selector(startTask) withObject:nil afterDelay:0];
++	if(!startscheduled)
++	{
++		startscheduled=YES;
++		[self performSelector:@selector(startTask) withObject:nil afterDelay:0];
++	}
+ }
+ 
+ -(void)startTask
+ {
++	startscheduled=NO;
++
++	if([tasks count]<2)
++	{
++		// The queue was emptied while this start was pending (a task on the
++		// main thread finished between scheduling and execution). Settle
++		// without touching the array; restart() already reported the empty
++		// queue to the finish action.
++		running=NO;
++		return;
++	}
++
+ 	id target=[tasks objectAtIndex:0];
+ 	NSInvocation *invocation=[tasks objectAtIndex:1];
+ 

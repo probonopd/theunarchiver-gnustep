@@ -1,0 +1,11 @@
+--- a/The Unarchiver/TUArchiveTaskView.m
++++ b/The Unarchiver/TUArchiveTaskView.m
+@@ -174,7 +174,7 @@
+ 	{
+ 		[waitfield setStringValue:[NSString stringWithFormat:
+ 		NSLocalizedString(@"%@ (+%d more)",@"Status text for queued multi-part archives"),
+-		filename,[allfilenames count]-1]];
++		filename,(int)([allfilenames count]-1)]];
+ 	}
+ 	else
+ 	{

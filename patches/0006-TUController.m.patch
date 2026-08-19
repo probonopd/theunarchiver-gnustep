@@ -1,0 +1,19 @@
+--- a/The Unarchiver/TUController.m
++++ b/The Unarchiver/TUController.m
+@@ -11,7 +11,6 @@
+ 
+ #import <unistd.h>
+ #import <sys/stat.h>
+-#import <Carbon/Carbon.h>
+ 
+ 
+ #define CurrentFolderDestination 1
+@@ -190,7 +189,7 @@
+ 	#endif
+ 
+ 	int desttype;
+-	if(GetCurrentKeyModifiers()&(optionKey|shiftKey)) desttype=SelectedDestination;
++	if([[NSApp currentEvent] modifierFlags]&(NSAlternateKeyMask|NSShiftKeyMask)) desttype=SelectedDestination;
+ 	else desttype=(int)[[NSUserDefaults standardUserDefaults] integerForKey:@"extractionDestination"];
+ 
+ 	[self newArchiveForFile:filename destination:desttype];

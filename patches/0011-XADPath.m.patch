@@ -1,0 +1,20 @@
+--- a/XADMaster/XADPath.m
++++ b/XADMaster/XADPath.m
+@@ -550,8 +550,6 @@
+ 	else return [parent source];
+ }
+ 
+-#ifdef __APPLE__
+-
+ -(BOOL)canDecodeWithEncoding:(NSStringEncoding)encoding
+ {
+ 	return [self canDecodeWithEncodingName:[XADString encodingNameForEncoding:encoding]];
+@@ -574,8 +572,6 @@
+ 	else return [source encoding];
+ }
+ 
+-#endif
+-
+ 
+ 
+ 

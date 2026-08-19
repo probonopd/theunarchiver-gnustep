@@ -1,0 +1,8 @@
+--- a/The Unarchiver/main.m
++++ b/The Unarchiver/main.m
+@@ -1,4 +1,5 @@
+ #import <Cocoa/Cocoa.h>
++#import <sys/resource.h>
+ 
+ int main(int argc,const char **argv)
+ {

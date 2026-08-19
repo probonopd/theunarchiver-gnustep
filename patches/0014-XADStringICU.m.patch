@@ -1,0 +1,73 @@
+--- a/XADMaster/XADStringICU.m
++++ b/XADMaster/XADStringICU.m
+@@ -4,6 +4,31 @@
+ 
+ @implementation XADString (PlatformSpecific)
+ 
+++(NSString *)encodingNameForEncoding:(NSStringEncoding)encoding
++{
++	// Internal kludge: Don't actually return an NSString. Instead,
++	// return an NSNumber containing the encoding number, that can
++	// be quickly unpacked later. This should be safe, as the object
++	// will not actually be touched by any other function than the
++	// ones in XADStringICU.
++	return (NSString *)[NSNumber numberWithLong:encoding];
++}
++
+++(NSStringEncoding)encodingForEncodingName:(NSString *)encoding
++{
++	if([encoding isKindOfClass:[NSNumber class]])
++	{
++		// If the encodingname is actually an NSNumber, just unpack it.
++		return [(NSNumber *)encoding longValue];
++	}
++	else
++	{
++		// On this platform string encoding names are handled directly
++		// by ICU in the decode methods below.
++		return NSUTF8StringEncoding;
++	}
++}
++
+ +(BOOL)canDecodeData:(NSData *)data encodingName:(NSString *)encoding
+ {
+ 	return [self canDecodeBytes:[data bytes] length:[data length] encodingName:encoding];
+@@ -11,6 +36,13 @@
+ 
+ +(BOOL)canDecodeBytes:(const void *)bytes length:(size_t)length encodingName:(NSString *)encoding
+ {
++	if([encoding isKindOfClass:[NSNumber class]])
++	{
++		NSString *str=[[[NSString alloc] initWithBytes:bytes length:length
++		encoding:[(NSNumber *)encoding longValue]] autorelease];
++		return str!=nil;
++	}
++
+ 	if(length==0) return YES;
+ 
+ 	UErrorCode err=U_ZERO_ERROR;
+@@ -33,6 +65,12 @@
+ 
+ +(NSString *)stringForBytes:(const void *)bytes length:(size_t)length encodingName:(NSString *)encoding;
+ {
++	if([encoding isKindOfClass:[NSNumber class]])
++	{
++		return [[[NSString alloc] initWithBytes:bytes length:length
++		encoding:[(NSNumber *)encoding longValue]] autorelease];
++	}
++
+ 	if(length==0) return @"";
+ 
+ 	UErrorCode err=U_ZERO_ERROR;
+@@ -64,6 +102,11 @@
+ 
+ +(NSData *)dataForString:(NSString *)string encodingName:(NSString *)encoding
+ {
++	if([encoding isKindOfClass:[NSNumber class]])
++	{
++		return [string dataUsingEncoding:[(NSNumber *)encoding longValue]];
++	}
++
+ 	if([string length]==0) return [NSData data];
+ 
+ 	UErrorCode err=U_ZERO_ERROR;

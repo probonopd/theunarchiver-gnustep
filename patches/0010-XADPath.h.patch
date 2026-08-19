@@ -1,0 +1,15 @@
+--- a/XADMaster/XADPath.h
++++ b/XADMaster/XADPath.h
+@@ -79,12 +79,10 @@
+ 
+ -(XADStringSource *)source;
+ 
+-#ifdef __APPLE__
+ -(BOOL)canDecodeWithEncoding:(NSStringEncoding)encoding;
+ -(NSString *)stringWithEncoding:(NSStringEncoding)encoding;
+ -(NSString *)sanitizedPathStringWithEncoding:(NSStringEncoding)encoding;
+ -(NSStringEncoding)encoding;
+-#endif
+ 
+ // Other interfaces.
+ -(NSUInteger)hash;

@@ -1,0 +1,11 @@
+--- a/The Unarchiver/TUArchiveTaskView.h
++++ b/The Unarchiver/TUArchiveTaskView.h
+@@ -1,7 +1,7 @@
+ #import <XADMaster/XADArchive.h>
+ 
+ #import "TUTaskListView.h"
+-#import "TUEncodingPopup.h"
++#import "TUEncodingPopUp.h"
+ 
+ @class TUArchiveController;
+ 

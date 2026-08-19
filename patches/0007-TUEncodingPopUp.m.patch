@@ -1,0 +1,20 @@
+--- a/The Unarchiver/TUEncodingPopUp.m
++++ b/The Unarchiver/TUEncodingPopUp.m
+@@ -129,13 +129,12 @@
+ +(NSArray *)encodings
+ {
+ 	NSMutableArray *encodingarray=[NSMutableArray array];
+-	const CFStringEncoding *encodings=CFStringGetListOfAvailableEncodings();
++	const NSStringEncoding *encodings=[NSString availableStringEncodings];
+ 
+-	while(*encodings!=kCFStringEncodingInvalidId)
++	while(*encodings)
+ 	{
+-		CFStringEncoding cfencoding=*encodings++;
+-		NSString *name=[NSString localizedNameOfStringEncoding:CFStringConvertEncodingToNSStringEncoding(cfencoding)];
+-		NSStringEncoding encoding=CFStringConvertEncodingToNSStringEncoding(cfencoding);
++		NSStringEncoding encoding=*encodings++;
++		NSString *name=[NSString localizedNameOfStringEncoding:encoding];
+ 
+ 		if(!name) continue;
+ 		if(encoding==10) continue;
