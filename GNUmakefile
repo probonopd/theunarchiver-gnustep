@@ -1,5 +1,16 @@
 include $(GNUSTEP_MAKEFILES)/common.make
 
+# ICU: ask pkg-config where it is. Linux distributions put <unicode/...> on
+# the default path and ship libicuuc; NextBSD ships Apple's libicucore with
+# its headers under /usr/include/icucore. Without a .pc, fall back to -licuuc.
+ICU_CFLAGS := $(shell pkg-config --cflags icu-uc 2>/dev/null)
+ICU_LIBS := $(shell pkg-config --libs icu-uc 2>/dev/null)
+ifeq ($(ICU_LIBS),)
+ICU_LIBS := -licuuc
+endif
+ADDITIONAL_CPPFLAGS += $(ICU_CFLAGS)
+
+
 GNUSTEP_INSTALLATION_DOMAIN = SYSTEM
 
 # Preflight: the upstream sources live in a git submodule. Initialize it and
@@ -89,7 +100,7 @@ TheUnarchiver_LANGUAGES = ar bg cs de en es fr hu it ja lv nb nl pl pt-BR pt-PT 
 TheUnarchiver_SUBPROJECTS = vendor/UniversalDetector vendor/XADMaster
 
 TheUnarchiver_INCLUDE_DIRS = -I. -ICompat -IUnarchiver -IXADMaster
-TheUnarchiver_OBJC_LIBS = -lXADMaster -lUniversalDetector -lz -lbz2 -licuuc
+TheUnarchiver_OBJC_LIBS = -lXADMaster -lUniversalDetector -lz -lbz2 $(ICU_LIBS)
 # The libraries are built in their own vendor directories; link against them
 # there, but resolve them at runtime from the bundle's own Frameworks
 # directory.
