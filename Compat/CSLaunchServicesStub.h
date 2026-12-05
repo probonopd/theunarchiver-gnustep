@@ -18,9 +18,17 @@ enum
 	kLSRolesAll = 0xffffffff
 };
 
+/* Where GNUstep's CoreFoundation (libs-corebase) is installed, Foundation
+   already brings in the real types; declare stand-ins only where it isn't. */
+#ifndef __COREFOUNDATION_CFBASE_H__
 typedef void *CFStringRef;
+#endif
+#ifndef __COREFOUNDATION_CFURL_H__
 typedef void *CFURLRef;
+#endif
+#ifndef __COREFOUNDATION_CFARRAY_H__
 typedef void *CFArrayRef;
+#endif
 
 extern NSString *kUTTagClassFilenameExtension;
 
